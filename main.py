@@ -33,6 +33,7 @@ from scrapers.conferences.wikicfp import WikiCFPScraper
 from scrapers.conferences.eea import EEAScraper
 from scrapers.conferences.confservice import ConfServiceScraper
 from scrapers.conferences.nber_conf import NBERConfScraper
+from scrapers.conferences.confwatcher import ConfWatcherScraper
 
 logging.basicConfig(
     level=logging.INFO,
@@ -55,6 +56,7 @@ CONFERENCE_SCRAPERS = {
     "eea": EEAScraper,
     "confservice": ConfServiceScraper,
     "nber_conf": NBERConfScraper,
+    "confwatcher": ConfWatcherScraper,
 }
 
 

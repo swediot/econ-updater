@@ -112,6 +112,7 @@ conference_sources:
   - nber_conf
   - wikicfp
   - eea
+  - confwatcher
 
 # Email settings
 email:

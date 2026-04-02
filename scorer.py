@@ -168,15 +168,17 @@ def score_conferences_with_llm(
 
     research_profile = config.get("research_profile", "")
     model = config.get("llm", {}).get("model", "claude-haiku-4-5-20251001")
+    batch_size = 30
 
-    # Score all conferences in one batch (usually <30)
-    try:
-        _score_conference_batch(conferences, research_profile, model, api_key)
-    except Exception as e:
-        logger.warning(f"Conference LLM scoring failed: {e}")
-        for c in conferences:
-            if c.relevance_score is None:
-                c.relevance_score = 0.5
+    for i in range(0, len(conferences), batch_size):
+        batch = conferences[i : i + batch_size]
+        try:
+            _score_conference_batch(batch, research_profile, model, api_key)
+        except Exception as e:
+            logger.warning(f"Conference LLM scoring failed for batch {i}: {e}")
+            for c in batch:
+                if c.relevance_score is None:
+                    c.relevance_score = 0.5
 
     return conferences
 
@@ -226,7 +228,7 @@ JSON only, no other text."""
     try:
         response = client.messages.create(
             model=model,
-            max_tokens=1024,
+            max_tokens=2048,
             messages=[{"role": "user", "content": prompt}],
         )
 
